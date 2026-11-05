@@ -32,21 +32,6 @@ const nav = [
                     "./SampleSize/SampleSizeTwoPairedProp",                    
                     "./SampleSize/SampleSizeTwoProp"                    
                 ]
-            },
-            {
-                "id": "menu-samplesize-tests-multi-values",// {ns: 'menutoolbar'}),
-                "icon": "icon-sigma",
-                "children": [
-                    "./SampleSize/SampleSizeANOVANew",
-                    "./SampleSize/SampleSizeCorrelationNew",
-					"./SampleSize/SampleSizeSurvivalCoxNew",
-					"./SampleSize/SampleSizeOneMeanNew",
-					"./SampleSize/SampleSizeOnePropNew",
-                    "./SampleSize/SampleSizeSurvivalTwoGroupNew",
-					"./SampleSize/SampleSizeTwoMeansNew",					
-					"./SampleSize/SampleSizeTwoPairedPropNew",                    
-					"./SampleSize/SampleSizeTwoPropNew"                    
-                ]
             }
 			
         ]
@@ -68,16 +53,6 @@ const nav = [
      {
          "id": "menu-analysis",
          "buttons":[
-             {
-                 "id": "menu-analysis-survival",
-                 "icon": "icon-survival",
-                 "children": [
-                     "./Analysis/Survival/competingRisksOneGroup",
-                     "./Analysis/Survival/KaplanMeierEstimationCompareGroups",
-                     "./Analysis/Survival/KaplanMeierEstimationOneGroup"
-
-                 ]
-             },      
              {
                  "id": "menu-analysis-tables",
                  "icon": "icon-table_basic",
