@@ -163,7 +163,7 @@ BSkyLoadRefreshDataframe("{{dataset.name}}")
                     no: 'newvarname',
                     label: localization.en.newvarnamelabel,
 					ml: 3,
-                    required: false,
+                    required: true,
 					allow_spaces: false,
                     type: "character",
                     extraction: "TextAsIs",
