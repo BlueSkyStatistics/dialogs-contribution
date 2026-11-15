@@ -28,12 +28,25 @@ class PrecisionICC extends baseModal {
             RCode: `
 library(presize)
 
+## ---- input check: leave exactly one quantity blank; the rest runs only when the check passes ----
+ss_given <- list({{selected.n | safe}} {{selected.width | safe}} NULL)
+ss_solve <- NULL
+ss_solve <- BSkySampleSizeCheck(
+    unknowns = list("Sample Size" = ss_given[["n"]],
+                    "Confidence Interval Width" = ss_given[["conf.width"]]),
+    ranges   = list("Confidence Level" = list(value = {{selected.conflevel | safe}}, lo = 0, hi = 1),
+                    "ICC" = list(value = {{selected.icc | safe}}, lo = 0, hi = 1)))
+if (!is.null(ss_solve) && (!is.null(ss_given[["conf.width"]]) && any(ss_given[["conf.width"]] <= 0))) { ss_solve <- NULL; stop("Confidence Interval Width must be greater than 0.", call. = FALSE) }
+
+if (!is.null(ss_solve)) {
+
 precision_result <- prec_icc(rho={{selected.icc | safe}}, {{selected.n | safe}}  {{selected.width | safe}} conf.level={{selected.conflevel | safe}}, k={{selected.raters | safe}}) 
 names(precision_result)[names(precision_result)=="rho"] <- "ICC"
 names(precision_result)[names(precision_result)=="k"] <- "Raters"
 precision_result[names(precision_result)=="note"] <- NULL
 
 BSkyFormat(unlist(precision_result), singleTableOutputHeader="Precision Results")
+} # end of input check
 `
         };
         var objects = {

@@ -26,12 +26,25 @@ class SampleSizeANOVA extends baseModal {
 			splitProcessing: false,
             modalType: "one",
             RCode: `
+## ---- input check: leave exactly one quantity blank; the rest runs only when the check passes ----
+ss_given <- list({{selected.n | safe}} {{selected.grpmeans | safe}} {{selected.power | safe}} NULL)
+ss_solve <- NULL
+ss_solve <- BSkySampleSizeCheck(
+    unknowns = list("Sample Size per Group" = ss_given[["n"]],
+                    "Power" = ss_given[["power"]]),
+    ranges   = list("Standard Deviation" = list(value = {{selected.sd | safe}}, lo = 0, hi = Inf),
+                    "Significance Level" = list(value = {{selected.siglevel | safe}}, lo = 0, hi = 1)))
+if (!is.null(ss_solve) && (length(c({{selected.meansonly | safe}})) != {{selected.numgrps | safe}})) { ss_solve <- NULL; stop("Number of Groups must match the number of Group Means entered.", call. = FALSE) }
+if (!is.null(ss_solve) && (isTRUE(var(c({{selected.meansonly | safe}})) == 0))) { ss_solve <- NULL; stop("Group Means must not all be equal.", call. = FALSE) }
+
+if (!is.null(ss_solve)) {
 power_result <- power.anova.test(groups={{selected.numgrps | safe}}, {{selected.n | safe}} {{selected.grpmeans | safe}} {{selected.power | safe}} within.var={{selected.sd | safe}}^2, sig.level={{selected.siglevel | safe}})
 
 spec_meanssd <- data.frame(means="{{selected.meansonly | safe}}", sd={{selected.sd | safe}})
 
 BSkyFormat(spec_meanssd, singleTableOutputHeader="Specified Group Means and Common Pooled Standard Deviation")
 BSkyFormat(unlist(power_result), singleTableOutputHeader="Power Results")
+} # end of input check
 `
         };
         var objects = {

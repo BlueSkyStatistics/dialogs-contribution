@@ -1249,6 +1249,17 @@ BSkyFormat(tab1.final, decimalDigitsRounding=-1, singleTableOutputHeader="{{sele
 		
 		let alltestsstring=alltestsarray.join(' + ')
 
+		// tableby() needs at least one variable on the right of ~ ; with none, the R code
+		// becomes "tableby(group ~ , ...)", which is a parse error. Returning [] makes
+		// baseModal.onSubmit skip running and leave the dialog open.
+		if (alltestsstring === "") {
+			ipcRenderer.invoke('errormessage', {
+				title: TableAdvanced.t('title'),
+				message: TableAdvanced.t('errNoTestVars')
+			})
+			return []
+		}
+
 		//creating correct strings for statistic lists for R 
 		let numarray=[code_vars.selected.numnchkbox, code_vars.selected.numnmisschkbox, code_vars.selected.numnmiss2chkbox, code_vars.selected.nummeanchkbox, 
 					code_vars.selected.nummeansdchkbox, code_vars.selected.nummeancichkbox, code_vars.selected.nummeansechkbox, code_vars.selected.numgmeanchkbox, 

@@ -29,6 +29,17 @@ class SampleSizeTwoPairedProp extends baseModal {
 pdisc <- {{selected.pdisc | safe}}\n
 pdiff <- {{selected.pdiff | safe}}\n
 
+## ---- input check: leave exactly one quantity blank; the rest runs only when the check passes ----
+ss_solve <- NULL
+ss_solve <- BSkySampleSizeCheck(
+    unknowns = list("Sample Size" = {{if (options.selected.n=="")}}NA{{/if}}{{selected.n | safe}},
+                    "Power" = {{if (options.selected.power=="")}}NA{{/if}}{{selected.power | safe}}),
+    ranges   = list("Discordant Pairs Proportion" = list(value = pdisc, lo = 0, hi = 1),
+                    "Significance Level" = list(value = {{selected.siglevel | safe}}, lo = 0, hi = 1)))
+if (!is.null(ss_solve) && (is.na(pdiff) || pdiff == 0 || abs(pdiff) >= pdisc)) { ss_solve <- NULL; stop("Difference in Proportions must be non-zero and between -PD and PD (PD = Discordant Pairs Proportion).", call. = FALSE) }
+
+if (!is.null(ss_solve)) {
+
 {{if ((options.selected.n=="") & (options.selected.altgrp==2))}}
 # computing n, two-sided test
 n_result <- ceiling(((qnorm(1-{{selected.siglevel | safe}}/{{selected.altgrp | safe}})*sqrt(pdisc)+qnorm({{selected.power | safe}})*sqrt(pdisc-pdiff^2))/pdiff)^2)
@@ -54,6 +65,7 @@ power_table <- data.frame(n_pairs={{selected.n | safe}}, power=power_result, pro
 {{/if}}
 
 BSkyFormat(power_table, singleTableOutputHeader="Power Results")
+} # end of input check
 `
         };
         var objects = {

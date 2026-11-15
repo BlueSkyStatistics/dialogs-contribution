@@ -27,6 +27,21 @@ class SampleSizeTwoMeans extends baseModal {
             modalType: "one",
             RCode: `
 library(epiR)
+
+## ---- input check: leave exactly one quantity blank; the rest runs only when the check passes ----
+ss_given <- list({{selected.nfinal | safe}}{{selected.powerfinal | safe}}{{selected.meangrp1final | safe}}{{selected.meangrp2final | safe}}NULL)
+ss_solve <- NULL
+ss_solve <- BSkySampleSizeCheck(
+    unknowns = list("Sample Size" = ss_given[["n"]],
+                    "Power" = ss_given[["power"]],
+                    "Group Means" = if (anyNA(c(ss_given[["treat"]], ss_given[["control"]]))) NA else c(ss_given[["treat"]], ss_given[["control"]])),
+    ranges   = list("Treatment vs Control Sample Size Ratio" = list(value = {{selected.ratio | safe}}, lo = 0, hi = Inf),
+                    "Standard Deviation" = list(value = {{selected.sd | safe}}, lo = 0, hi = Inf),
+                    "Significance Level" = list(value = {{selected.siglevel | safe}}, lo = 0, hi = 1)))
+if (!is.null(ss_solve) && (xor(is.na(ss_given[["treat"]]), is.na(ss_given[["control"]])))) { ss_solve <- NULL; stop("Specify both the Treatment and Control Group Means, or neither.", call. = FALSE) }
+if (!is.null(ss_solve) && (ss_solve == "Sample Size" && ss_given[["treat"]] == ss_given[["control"]])) { ss_solve <- NULL; stop("Treatment and Control Group Means must differ to compute a sample size.", call. = FALSE) }
+
+if (!is.null(ss_solve)) {
 result <- epi.sscompc({{selected.meangrp1final | safe}}{{selected.meangrp2final | safe}}{{selected.nfinal | safe}}{{selected.powerfinal | safe}}sigma={{selected.sd | safe}}, r={{selected.ratio | safe}},
    sided.test={{selected.altgrp | safe}}, conf.level=1-{{selected.siglevel | safe}})
 
@@ -34,6 +49,7 @@ inputparms <- data.frame(n="{{selected.n | safe}}", power="{{selected.power | sa
 
 BSkyFormat(inputparms, singleTableOutputHeader="Input Parameters")   
 BSkyFormat(as.data.frame(result), singleTableOutputHeader="Power Results")
+} # end of input check
 `
         };
         var objects = {

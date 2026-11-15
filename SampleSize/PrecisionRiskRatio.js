@@ -28,9 +28,24 @@ class PrecisionRiskRatio extends baseModal {
             RCode: `
 library(presize)
 
+## ---- input check: leave exactly one quantity blank; the rest runs only when the check passes ----
+ss_given <- list({{selected.n1 | safe}} {{selected.width | safe}} NULL)
+ss_solve <- NULL
+ss_solve <- BSkySampleSizeCheck(
+    unknowns = list("Group 1 Sample Size" = ss_given[["n1"]],
+                    "Confidence Interval Width" = ss_given[["conf.width"]]),
+    ranges   = list("Confidence Level" = list(value = {{selected.conflevel | safe}}, lo = 0, hi = 1),
+                    "Ratio of Group 2 to Group 1 Sample Size" = list(value = {{selected.ratio | safe}}, lo = 0, hi = Inf),
+                    "Group 1 Outcome Proportion" = list(value = {{selected.prop1 | safe}}, lo = 0, hi = 1),
+                    "Group 2 Outcome Proportion" = list(value = {{selected.prop2 | safe}}, lo = 0, hi = 1)))
+if (!is.null(ss_solve) && (!is.null(ss_given[["conf.width"]]) && any(ss_given[["conf.width"]] <= 0))) { ss_solve <- NULL; stop("Confidence Interval Width must be greater than 0.", call. = FALSE) }
+
+if (!is.null(ss_solve)) {
+
 precision_result <- prec_riskratio({{selected.n1 | safe}} {{selected.width | safe}} conf.level={{selected.conflevel | safe}}, r={{selected.ratio | safe}}, p1={{selected.prop1 | safe}}, p2={{selected.prop2 | safe}}, method="{{selected.method | safe}}") 
 
 BSkyFormat(unlist(precision_result), singleTableOutputHeader="Precision Results")
+} # end of input check
 `
         };
         var objects = {

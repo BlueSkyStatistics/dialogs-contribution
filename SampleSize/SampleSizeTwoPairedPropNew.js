@@ -69,6 +69,17 @@ pdiff_vals    <- {{selected.pdiffvec | safe}}
 
 siglevel_vals <- {{selected.siglevelvec | safe}}
 
+## ---- input check: leave exactly one quantity blank; the rest runs only when the check passes ----
+ss_solve <- NULL
+ss_solve <- BSkySampleSizeCheck(
+    unknowns = list("Sample Size" = n_vals,
+                    "Power" = power_vals),
+    ranges   = list("Discordant Pairs Proportion" = list(value = pdisc_vals, lo = 0, hi = 1),
+                    "Significance Level" = list(value = siglevel_vals, lo = 0, hi = 1)))
+if (!is.null(ss_solve) && (any(is.na(pdiff_vals)) || any(outer(pdiff_vals, pdisc_vals, function(d, p) d == 0 | abs(d) >= p)))) { ss_solve <- NULL; stop("Difference in Proportions must be non-zero and between -PD and PD (PD = Discordant Pairs Proportion).", call. = FALSE) }
+
+if (!is.null(ss_solve)) {
+
 ## ---- every combination of supplied values (SAS-style "what-if" grid) -----
 paramGrid <- expand.grid(
     n        = n_vals,
@@ -353,6 +364,7 @@ if (is.null(results) || nrow(results) == 0) {
         }
     }
 }
+} # end of input check
 `
         };
         var objects = {

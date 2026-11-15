@@ -27,11 +27,25 @@ class SampleSizeOneMean extends baseModal {
             modalType: "one",
             RCode: `
 library(broom)
+
+## ---- input check: leave exactly one quantity blank; the rest runs only when the check passes ----
+ss_given <- list({{selected.n | safe}} {{selected.delta | safe}} {{selected.power | safe}} NULL)
+ss_solve <- NULL
+ss_solve <- BSkySampleSizeCheck(
+    unknowns = list("Sample Size" = ss_given[["n"]],
+                    "Difference Between Means" = ss_given[["delta"]],
+                    "Power" = ss_given[["power"]]),
+    ranges   = list("Standard Deviation" = list(value = {{selected.sd | safe}}, lo = 0, hi = Inf),
+                    "Significance Level" = list(value = {{selected.siglevel | safe}}, lo = 0, hi = 1)))
+if (!is.null(ss_solve) && (!is.null(ss_given[["delta"]]) && ss_given[["delta"]] == 0)) { ss_solve <- NULL; stop("Difference Between Means must not be 0.", call. = FALSE) }
+
+if (!is.null(ss_solve)) {
 power_result <- power.t.test({{selected.n | safe}} {{selected.delta | safe}} {{selected.power | safe}} sd={{selected.sd | safe}}, sig.level={{selected.siglevel | safe}}, type="one.sample", alternative="{{selected.altgrp | safe}}")
 power_table <- as.data.frame(tidy(power_result))
 power_table$sides <- "{{selected.altgrp}}"
 
 BSkyFormat(power_table, singleTableOutputHeader="Sample Size Results")
+} # end of input check
 `
         };
         var objects = {

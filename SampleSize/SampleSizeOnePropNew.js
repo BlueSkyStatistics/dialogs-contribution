@@ -60,6 +60,18 @@ prop0_vals    <- {{selected.prop0vec | safe}}
 
 siglevel_vals <- {{selected.siglevelvec | safe}}
 
+## ---- input check: leave exactly one quantity blank; the rest runs only when the check passes ----
+ss_solve <- NULL
+ss_solve <- BSkySampleSizeCheck(
+    unknowns = list("Sample Size" = n_vals,
+                    "Power" = power_vals),
+    ranges   = list("Alternative Proportion" = list(value = prop_vals, lo = 0, hi = 1),
+                    "Null Proportion" = list(value = prop0_vals, lo = 0, hi = 1),
+                    "Significance Level" = list(value = siglevel_vals, lo = 0, hi = 1)))
+if (!is.null(ss_solve) && (any(outer(prop_vals, prop0_vals, "==")))) { ss_solve <- NULL; stop("Alternative Proportion and Null Proportion must differ.", call. = FALSE) }
+
+if (!is.null(ss_solve)) {
+
 ## ---- every combination of supplied values (SAS-style "what-if" grid) -----
 paramGrid <- expand.grid(
     n        = n_vals,
@@ -339,6 +351,7 @@ if (is.null(results) || nrow(results) == 0) {
         }
     }
 }
+} # end of input check
 `
         };
         var objects = {

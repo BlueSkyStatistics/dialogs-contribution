@@ -72,6 +72,20 @@ siglevel_vals <- {{selected.siglevelvec | safe}}
 
 ratio_vals    <- {{selected.ratiovec | safe}}
 
+## ---- input check: leave exactly one quantity blank; the rest runs only when the check passes ----
+ss_solve <- NULL
+ss_solve <- BSkySampleSizeCheck(
+    unknowns = list("Sample Size" = n_vals,
+                    "Power" = power_vals,
+                    "Group Means" = if (anyNA(c(treat_vals, control_vals))) NA else c(treat_vals, control_vals)),
+    ranges   = list("Treatment vs Control Sample Size Ratio" = list(value = ratio_vals, lo = 0, hi = Inf),
+                    "Standard Deviation" = list(value = sd_vals, lo = 0, hi = Inf),
+                    "Significance Level" = list(value = siglevel_vals, lo = 0, hi = 1)))
+if (!is.null(ss_solve) && (xor(all(is.na(treat_vals)), all(is.na(control_vals))))) { ss_solve <- NULL; stop("Specify both the Treatment and Control Group Means, or neither.", call. = FALSE) }
+if (!is.null(ss_solve) && (ss_solve == "Sample Size" && any(outer(treat_vals, control_vals, "==")))) { ss_solve <- NULL; stop("Treatment and Control Group Means must differ to compute a sample size.", call. = FALSE) }
+
+if (!is.null(ss_solve)) {
+
 
 ## ---- every combination of supplied values (SAS-style "what-if" grid) -----
 paramGrid <- expand.grid(
@@ -383,6 +397,7 @@ if (is.null(results) || nrow(results) == 0) {
     }
 }
 
+} # end of input check
 `
         };
         var objects = {

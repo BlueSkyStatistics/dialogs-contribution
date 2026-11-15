@@ -75,6 +75,20 @@ siglevel_vals <- {{selected.siglevelvec | safe}}
 
 ratio_vals    <- {{selected.ratiovec | safe}}
 
+## ---- input check: leave exactly one quantity blank; the rest runs only when the check passes ----
+ss_solve <- NULL
+ss_solve <- BSkySampleSizeCheck(
+    unknowns = list("Sample Size" = n_vals,
+                    "Power" = power_vals,
+                    "Group 1 Proportion" = prop1_vals),
+    ranges   = list("Group 2 Proportion" = list(value = prop2_vals, lo = 0, hi = 1),
+                    "Group 1 vs Group 2 Sample Size Ratio" = list(value = ratio_vals, lo = 0, hi = Inf),
+                    "Significance Level" = list(value = siglevel_vals, lo = 0, hi = 1)))
+if (!is.null(ss_solve) && (any(prop1_vals <= 0 | prop1_vals >= 1, na.rm = TRUE))) { ss_solve <- NULL; stop("Group 1 Proportion must be between 0 and 1.", call. = FALSE) }
+if (!is.null(ss_solve) && (ss_solve == "Sample Size" && any(outer(prop1_vals, prop2_vals, "==")))) { ss_solve <- NULL; stop("Group 1 and Group 2 Proportions must differ to compute a sample size.", call. = FALSE) }
+
+if (!is.null(ss_solve)) {
+
 
 ## ---- every combination of supplied values (SAS-style "what-if" grid) -----
 paramGrid <- expand.grid(
@@ -395,6 +409,7 @@ if (is.null(results) || nrow(results) == 0) {
         }
     }
 }
+} # end of input check
 `
         };
         var objects = {
