@@ -153,7 +153,7 @@ km_plot
                 el: new input(config, {
                     no: 'spectimes',
                     label: KaplanMeierEstimationOneGroup.t('spectimes'),
-					style: "ml-5",
+					style: "ms-5",
                     extraction: "TextAsIs",
                     allow_spaces:true,
                     type:"character"
@@ -205,7 +205,7 @@ km_plot
                     label: KaplanMeierEstimationOneGroup.t('natriskchkbox'),
                     no: "natriskchkbox",
                     extraction: "Boolean",
-                    style: "ml-3"
+                    style: "ms-3"
                 })
             },
             risktableprop: {
@@ -217,7 +217,7 @@ km_plot
                     step: 0.05,
                     value: 0.25,
                     extraction: "NoPrefix|UseComma",
-                    style: "ml-3 mt-3"
+                    style: "ms-3 mt-3"
                 })
             },   
             risktablepos: {
@@ -228,14 +228,14 @@ km_plot
                     extraction: "NoPrefix|UseComma",
                     options: ["out", "in"],
                     default: "out",
-                    style:"ml-3"
+                    style:"ms-3"
                 })
             },                      
 			risktablevaluesize: {
 				el: new inputSpinner(config,{
 				no: 'risktablevaluesize',
 				label: KaplanMeierEstimationOneGroup.t('risktablevaluesize'),
-				style: "mt-3 ml-1",
+				style: "mt-3 ms-1",
 				min: 1,
 				max: 15,
 				step: 0.5,
@@ -247,7 +247,7 @@ km_plot
 				el: new inputSpinner(config,{
 				no: 'risktabletitlesize',
 				label: KaplanMeierEstimationOneGroup.t('risktabletitlesize'),
-				style: "ml-1",
+				style: "ms-1",
 				min: 5,
 				max: 50,
 				step: 1,
@@ -259,7 +259,7 @@ km_plot
 				el: new inputSpinner(config,{
 				no: 'risktableaxislabelsize',
 				label: KaplanMeierEstimationOneGroup.t('risktableaxislabelsize'),
-				style: "ml-1",
+				style: "ms-1",
 				min: 5,
 				max: 50,
 				step: 1,
@@ -271,7 +271,7 @@ km_plot
 				el: new inputSpinner(config,{
 				no: 'risktableticklabelsize',
 				label: KaplanMeierEstimationOneGroup.t('risktableticklabelsize'),
-				style: "ml-1 mb-3",
+				style: "ms-1 mb-3",
 				min: 5,
 				max: 50,
 				step: 1,
@@ -285,7 +285,7 @@ km_plot
                     no: "risktableclean",
                     extraction: "Boolean",
                     newline: true,
-                    style:"ml-3 mb-3"
+                    style:"ms-3 mb-3"
                 })
             }, 			
             label3: { el: new labelVar(config, { label: KaplanMeierEstimationOneGroup.t('label3'), h: 5 }) },
@@ -298,7 +298,7 @@ km_plot
                     step: 0.5,
                     value: 1,
                     extraction: "NoPrefix|UseComma",
-                    style:"ml-3"
+                    style:"ms-3"
                 })
             },             
             linecolor: {
@@ -309,17 +309,17 @@ km_plot
                     extraction: "NoPrefix|UseComma",
                     options: ["black", "blue", "red", "green", "purple", "cyan", "magenta"],
                     default: "black",
-                    style:"ml-3"
+                    style:"ms-3"
                 })
             },   
-            label4: { el: new labelVar(config, { label: KaplanMeierEstimationOneGroup.t('label4'), style:"ml-3 mt-3", h: 5 }) },
+            label4: { el: new labelVar(config, { label: KaplanMeierEstimationOneGroup.t('label4'), style:"ms-3 mt-3", h: 5 }) },
             cichkbox: {
                 el: new checkbox(config, {
                     label: KaplanMeierEstimationOneGroup.t('cichkbox'),
                     no: "cichkbox",
                     extraction: "Boolean",
                     newline: true,
-                    style:"ml-5"
+                    style:"ms-5"
                 })
             },            
             cistyle: {
@@ -330,7 +330,7 @@ km_plot
                     extraction: "NoPrefix|UseComma",
                     options: ["ribbon", "step"],
                     default: "ribbon",
-                    style:"ml-5"
+                    style:"ms-5"
                 })
             },
             citransparency: {
@@ -342,16 +342,16 @@ km_plot
                     step: 0.1,
                     value: 0.5,
                     extraction: "NoPrefix|UseComma",
-                    style:"ml-5"
+                    style:"ms-5"
                 })
             },   
-            label5: { el: new labelVar(config, { label: KaplanMeierEstimationOneGroup.t('label5'), style:"ml-3", h: 5 }) },
+            label5: { el: new labelVar(config, { label: KaplanMeierEstimationOneGroup.t('label5'), style:"ms-3", h: 5 }) },
             censorchkbox: {
                 el: new checkbox(config, {
                     label: KaplanMeierEstimationOneGroup.t('censorchkbox'),
                     no: "censorchkbox",
                     extraction: "Boolean",
-                    style:"ml-5"
+                    style:"ms-5"
                 })
             },   
             censorsize: {
@@ -363,7 +363,7 @@ km_plot
                     step: 0.05,
                     value: 4.5,
                     extraction: "NoPrefix|UseComma",
-                    style:"ml-5"
+                    style:"ms-5"
                 })
             }, 
             medsurvivalline: {
@@ -374,7 +374,7 @@ km_plot
                     extraction: "NoPrefix|UseComma",
                     options: ["none", "hv", "h", "v"],
                     default: "none",
-                    style:"ml-3"
+                    style:"ms-3"
                 })
             }, 
             
@@ -403,7 +403,7 @@ km_plot
 				extraction: "NoPrefix|UseComma"
 				})
 			},            
-            label7: { el: new labelVar(config, { label: KaplanMeierEstimationOneGroup.t('label7'), style: "mt-3 ml-4", h: 6 }) },
+            label7: { el: new labelVar(config, { label: KaplanMeierEstimationOneGroup.t('label7'), style: "mt-3 ms-4", h: 6 }) },
             defbutton: {
                 el: new radioButton(config, {
                     label: KaplanMeierEstimationOneGroup.t('defbutton'),
@@ -412,7 +412,7 @@ km_plot
                     syntax: "default",
                     state: "checked",
                     extraction: "ValueAsIs",
-                    style:"ml-4"
+                    style:"ms-4"
                 })
             },
             pctbutton: {
@@ -423,7 +423,7 @@ km_plot
                     syntax: "percent",
                     state: "",
                     extraction: "ValueAsIs",
-                    style:"ml-4"
+                    style:"ms-4"
                 })
             },   
             survaxislimits: {
@@ -431,7 +431,7 @@ km_plot
                     no: 'survaxislimits',
                     label: KaplanMeierEstimationOneGroup.t('survaxislimits'),
                     placeholder: "c(0,1)",
-                    style:"ml-4 mt-3",
+                    style:"ms-4 mt-3",
 					width: "w-25",
                     extraction: "TextAsIs",
                     value: "c(0,1)",
@@ -448,7 +448,7 @@ km_plot
                     step: 0.01,
                     value: 0.1,
                     extraction: "NoPrefix|UseComma",
-                    style:"ml-4 mt-3"
+                    style:"ms-4 mt-3"
                 })
             }, 
             label8: { el: new labelVar(config, { label: KaplanMeierEstimationOneGroup.t('label8'), h: 5 }) },
@@ -457,7 +457,7 @@ km_plot
                     no: 'timeaxislabel',
                     label: KaplanMeierEstimationOneGroup.t('timeaxislabel'),
                     placeholder: "Time",
-                    style:"ml-4 mt-3",
+                    style:"ms-4 mt-3",
                     extraction: "TextAsIs",
                     value: "Time",
                     allow_spaces:true,
@@ -470,7 +470,7 @@ km_plot
                     label: KaplanMeierEstimationOneGroup.t('timeaxislimits'),
                     placeholder: "NULL",
 					required: true,
-                    style:"ml-4 mt-3",
+                    style:"ms-4 mt-3",
 					width: "w-25",
                     extraction: "TextAsIs",
                     value: "NULL",
@@ -484,7 +484,7 @@ km_plot
                     label: KaplanMeierEstimationOneGroup.t('timetickinc'),
                     placeholder: "NULL",
 					required: true,
-                    style:"ml-4 mt-3",
+                    style:"ms-4 mt-3",
 					width: "w-25",
                     extraction: "TextAsIs",
                     value: "NULL",

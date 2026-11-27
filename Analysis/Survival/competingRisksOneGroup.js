@@ -288,7 +288,7 @@ singleeventplot
                 el: new input(config, {
                     no: 'spectimes',
                     label: competingRisksOneGroup.t('spectimes'),
-					style: "ml-5 mb-3",
+					style: "ms-5 mb-3",
                     extraction: "TextAsIs",
                     allow_spaces:true,
                     type: "character",
@@ -355,7 +355,7 @@ singleeventplot
                     extraction: "NoPrefix|UseComma",
                     options: ["top", "bottom", "left", "right"],
                     default: "top",
-                    style: "ml-4"
+                    style: "ms-4"
                 })
             },
             legendtitle: {
@@ -388,7 +388,7 @@ singleeventplot
 				el: new inputSpinner(config,{
 				no: 'legendfontsize',
 				label: competingRisksOneGroup.t('legendfontsize'),
-				style: "ml-2",
+				style: "ms-2",
 				min: 5,
 				max: 50,
 				step: 1,
@@ -403,14 +403,14 @@ singleeventplot
                     label: competingRisksOneGroup.t('natriskchkbox'),
                     no: "natriskchkbox",
                     extraction: "Boolean",
-                    style:"ml-4"
+                    style:"ms-4"
                 })
             },
             risktableprop: {
                 el: new advancedSlider(config, {
                     no: "risktableprop",
                     label: competingRisksOneGroup.t('risktableprop'),
-					style: "ml-4 mt-3",
+					style: "ms-4 mt-3",
                     min: 0,
                     max: 1,
                     step: 0.05,
@@ -422,7 +422,7 @@ singleeventplot
 				el: new inputSpinner(config,{
 				no: 'risktablevaluesize',
 				label: competingRisksOneGroup.t('risktablevaluesize'),
-				style: "mt-3 ml-2",
+				style: "mt-3 ms-2",
 				min: 1,
 				max: 15,
 				step: 0.5,
@@ -434,7 +434,7 @@ singleeventplot
 				el: new inputSpinner(config,{
 				no: 'risktabletitlesize',
 				label: competingRisksOneGroup.t('risktabletitlesize'),
-				style: "ml-2",
+				style: "ms-2",
 				min: 5,
 				max: 50,
 				step: 1,
@@ -446,7 +446,7 @@ singleeventplot
 				el: new inputSpinner(config,{
 				no: 'risktableaxislabelsize',
 				label: competingRisksOneGroup.t('risktableaxislabelsize'),
-				style: "ml-2",
+				style: "ms-2",
 				min: 5,
 				max: 50,
 				step: 1,
@@ -458,7 +458,7 @@ singleeventplot
 				el: new inputSpinner(config,{
 				no: 'risktableticklabelsize',
 				label: competingRisksOneGroup.t('risktableticklabelsize'),
-				style: "ml-2 mb-3",
+				style: "ms-2 mb-3",
 				min: 5,
 				max: 50,
 				step: 1,
@@ -472,7 +472,7 @@ singleeventplot
                     no: "risktableclean",
                     extraction: "Boolean",
                     newline: true,
-                    style:"ml-3 mb-3"
+                    style:"ms-3 mb-3"
                 })
             },            
 
@@ -486,7 +486,7 @@ singleeventplot
                     step: 0.5,
                     value: 1,
                     extraction: "NoPrefix|UseComma",
-                    style: "ml-4"
+                    style: "ms-4"
                 })
             },             
             colorpalette: {
@@ -497,7 +497,7 @@ singleeventplot
                     extraction: "NoPrefix|UseComma",
                     options: ["hue", "grey", "Greys", "Set1", "Set2", "Dark2", "npg", "aaas", "nejm", "lancet", "jama", "jco"],
                     default: "hue",
-                    style: "ml-4"
+                    style: "ms-4"
                 })
             },
             linecolor: {
@@ -508,17 +508,17 @@ singleeventplot
                     extraction: "NoPrefix|UseComma",
                     options: ["black", "blue", "red", "green", "purple", "cyan", "magenta"],
                     default: "black",
-                    style: "ml-4"
+                    style: "ms-4"
                 })
             },   
             
-            label4: { el: new labelVar(config, { label: competingRisksOneGroup.t('label4'), h: 5, style:"mt-3 ml-4" }) },
+            label4: { el: new labelVar(config, { label: competingRisksOneGroup.t('label4'), h: 5, style:"mt-3 ms-4" }) },
             cichkbox: {
                 el: new checkbox(config, {
                     label: competingRisksOneGroup.t('cichkbox'),
                     no: "cichkbox",
                     extraction: "Boolean",
-                    style: "ml-5"
+                    style: "ms-5"
                 })
             },        
             labelblank : { el: new labelVar(config, {label: competingRisksOneGroup.t('labelblank'), h: 1,}) }, 
@@ -530,7 +530,7 @@ singleeventplot
                     extraction: "NoPrefix|UseComma",
                     options: ["ribbon", "step"],
                     default: "ribbon",
-                    style: "ml-5",
+                    style: "ms-5",
                     newline: true
                 })
             },
@@ -543,7 +543,7 @@ singleeventplot
                     step: 0.1,
                     value: 0.5,
                     extraction: "NoPrefix|UseComma",
-                    style: "ml-5"
+                    style: "ms-5"
                 })
             },
             censorchkbox: {
@@ -581,7 +581,7 @@ singleeventplot
                 })
             },  
             
-            label6: { el: new labelVar(config, { label: competingRisksOneGroup.t('label6'), style: "mt-3 ml-3", h: 6 }) },
+            label6: { el: new labelVar(config, { label: competingRisksOneGroup.t('label6'), style: "mt-3 ms-3", h: 6 }) },
             defbutton: {
                 el: new radioButton(config, {
                     label: competingRisksOneGroup.t('defbutton'),
@@ -590,7 +590,7 @@ singleeventplot
                     syntax: "waiver()",
                     state: "checked",
                     extraction: "ValueAsIs",
-                    style:"ml-3"
+                    style:"ms-3"
                 })
             },
             pctbutton: {
@@ -601,10 +601,10 @@ singleeventplot
                     syntax: "percent",
                     state: "",
                     extraction: "ValueAsIs",
-                    style:"ml-3"
+                    style:"ms-3"
                 })
             },   
-            label7: { el: new labelVar(config, { label: competingRisksOneGroup.t('label7'), style: "mt-3 ml-3", h: 6 }) },
+            label7: { el: new labelVar(config, { label: competingRisksOneGroup.t('label7'), style: "mt-3 ms-3", h: 6 }) },
 
             incaxismin: {
                 el: new inputSpinner(config, {
@@ -657,7 +657,7 @@ singleeventplot
                     type: "character",
                 })
             }, 
-            label9: { el: new labelVar(config, { label: competingRisksOneGroup.t('label9'), style: "mt-3 ml-4", h: 6 }) },
+            label9: { el: new labelVar(config, { label: competingRisksOneGroup.t('label9'), style: "mt-3 ms-4", h: 6 }) },
             timeaxismin: {
                 el: new input(config, {
                     no: 'timeaxismin',
@@ -720,7 +720,7 @@ singleeventplot
 				extraction: "NoPrefix|UseComma"
 				})
 			}, 				
-            label10: { el: new labelVar(config, { label: competingRisksOneGroup.t('label10'), style: "mt-3 ml-4", h: 6 }) },  
+            label10: { el: new labelVar(config, { label: competingRisksOneGroup.t('label10'), style: "mt-3 ms-4", h: 6 }) },  
             label12: {
                 el: new labelVar(config, {
                   label: competingRisksOneGroup.t('label12'), 

@@ -136,7 +136,7 @@ BSkyFormat(unlist(precision_result), singleTableOutputHeader="Precision Results"
 				el: new input(config, {
 					no: 'props',
 					label: PrecisionKappa.t('props'),
-					style: "ml-5",
+					style: "ms-5",
 					placeholder: "",
 					extraction: "TextAsIs",
 					type: "character",

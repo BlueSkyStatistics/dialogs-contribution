@@ -242,7 +242,7 @@ BSkyFormat(tab1.final, perTableFooter="Confidence interval level = {{selected.co
 				el: new inputSpinner(config, {
 				no: 'contdigits',
 				label: TableBasic.t('contdigitslabel'),
-				style: "ml-3",
+				style: "ms-3",
 				min: 0,
 				max: 1000,
 				step: 1,
@@ -254,7 +254,7 @@ BSkyFormat(tab1.final, perTableFooter="Confidence interval level = {{selected.co
 				el: new inputSpinner(config, {
 				no: 'pctdigits',
 				label: TableBasic.t('pctdigitslabel'),
-				style: "ml-3",
+				style: "ms-3",
 				min: 0,
 				max: 1000,
 				step: 1,
@@ -266,7 +266,7 @@ BSkyFormat(tab1.final, perTableFooter="Confidence interval level = {{selected.co
 				el: new inputSpinner(config, {
 				no: 'pvaluedigits',
 				label: TableBasic.t('pvaluedigitslabel'),
-				style: "ml-3",
+				style: "ms-3",
 				min: 1,
 				max: 1000,
 				step: 1,
@@ -284,7 +284,7 @@ BSkyFormat(tab1.final, perTableFooter="Confidence interval level = {{selected.co
 			numericsimplifychkbox: {
 				el: new checkbox(config, {
 				label: TableBasic.t('numericsimplifylabel'),
-				style: "ml-3",
+				style: "ms-3",
 				no: "numericsimplifychkbox",
 				extraction: "Boolean"
 				})
@@ -308,7 +308,7 @@ BSkyFormat(tab1.final, perTableFooter="Confidence interval level = {{selected.co
 				label: TableBasic.t('labelsimplifylabel'),
 				no: "labelsimplifychkbox",
 				newline: true,
-				style: "ml-3",
+				style: "ms-3",
 				extraction: "Boolean"
 				})
 			},			
@@ -343,14 +343,14 @@ BSkyFormat(tab1.final, perTableFooter="Confidence interval level = {{selected.co
 			numtestlabel: {
 				el: new labelVar(config, {
 				label: TableBasic.t('numtestlabel'),
-				style: "ml-5 mt-3",
+				style: "ms-5 mt-3",
 				h:5
 				})
 			},
 			numanovaopt: {
 				el: new radioButton(config, {
 				  label: TableBasic.t('anovaoptlabel'),
-				  style: "ml-5",
+				  style: "ms-5",
 				  no: "numtestgrp",
 				  increment: "anova",
 				  value: "anova",
@@ -361,7 +361,7 @@ BSkyFormat(tab1.final, perTableFooter="Confidence interval level = {{selected.co
 			numkwopt: {
 				el: new radioButton(config, {
 				  label: TableBasic.t('kwoptlabel'),
-				  style: "ml-5",
+				  style: "ms-5",
 				  no: "numtestgrp",
 				  increment: "kwt",
 				  value: "kwt",
@@ -372,7 +372,7 @@ BSkyFormat(tab1.final, perTableFooter="Confidence interval level = {{selected.co
 			nummedopt: {
 				el: new radioButton(config, {
 				  label: TableBasic.t('medoptlabel'),
-				  style: "ml-5",
+				  style: "ms-5",
 				  no: "numtestgrp",
 				  increment: "medtest",
 				  value: "medtest",
@@ -383,14 +383,14 @@ BSkyFormat(tab1.final, perTableFooter="Confidence interval level = {{selected.co
 			cattestlabel: {
 				el: new labelVar(config, {
 				label: TableBasic.t('cattestlabel'),
-				style: "ml-5 mt-3",
+				style: "ms-5 mt-3",
 				h:5
 				})
 			},
 			catchisqopt: {
 				el: new radioButton(config, {
 				  label: TableBasic.t('chisqoptlabel'),
-				  style: "ml-5",
+				  style: "ms-5",
 				  no: "cattestgrp",
 				  increment: "chisq",
 				  value: "chisq",
@@ -401,7 +401,7 @@ BSkyFormat(tab1.final, perTableFooter="Confidence interval level = {{selected.co
 			catfisheropt: {
 				el: new radioButton(config, {
 				  label: TableBasic.t('fisheroptlabel'),
-				  style: "ml-5",
+				  style: "ms-5",
 				  no: "cattestgrp",
 				  increment: "fe",
 				  value: "fe",
@@ -413,7 +413,7 @@ BSkyFormat(tab1.final, perTableFooter="Confidence interval level = {{selected.co
 				el: new checkbox(config, {
 				label: TableBasic.t('simchkboxlabel'),
 				no: "simchkbox",
-				style: "mt-2 ml-5",
+				style: "mt-2 ms-5",
 				extraction: "Boolean"
 				})
 			},
@@ -421,7 +421,7 @@ BSkyFormat(tab1.final, perTableFooter="Confidence interval level = {{selected.co
 				el: new inputSpinner(config, {
 				no: 'simnum',
 				label: TableBasic.t('simnumlabel'),
-				style: "mt-2 ml-5",
+				style: "mt-2 ms-5",
 				min: 100,
 				max: 1000000,
 				step: 100,
@@ -432,14 +432,14 @@ BSkyFormat(tab1.final, perTableFooter="Confidence interval level = {{selected.co
 			ordtestlabel: {
 				el: new labelVar(config, {
 				label: TableBasic.t('ordtestlabel'),
-				style: "ml-5 mt-3",
+				style: "ms-5 mt-3",
 				h:5
 				})
 			},
 			ordtrendopt: {
 				el: new radioButton(config, {
 				  label: TableBasic.t('trendoptlabel'),
-				  style: "ml-5",
+				  style: "ms-5",
 				  no: "ordtestgrp",
 				  increment: "trend",
 				  value: "trend",
@@ -450,7 +450,7 @@ BSkyFormat(tab1.final, perTableFooter="Confidence interval level = {{selected.co
 			ordkwopt: {
 				el: new radioButton(config, {
 				  label: TableBasic.t('kwoptlabel'),
-				  style: "ml-5",
+				  style: "ms-5",
 				  no: "ordtestgrp",
 				  increment: "kwt",
 				  value: "kwt",

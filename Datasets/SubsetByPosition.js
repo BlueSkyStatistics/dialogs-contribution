@@ -213,7 +213,7 @@ BSkyLoadRefresh("{{selected.newdataset | safe}}")
 				label: SubsetByPosition.t('tieslabel'),
 				no: "lowestnties",
 				state: "checked",
-				style: "ml-5",
+				style: "ms-5",
 				extraction: "Boolean"
 				})
 			},			
@@ -255,7 +255,7 @@ BSkyLoadRefresh("{{selected.newdataset | safe}}")
 				label: SubsetByPosition.t('tieslabel'),
 				no: "highestnties",
 				state: "checked",
-				style: "ml-5",
+				style: "ms-5",
 				extraction: "Boolean"
 				})
 			},				
@@ -343,7 +343,7 @@ BSkyLoadRefresh("{{selected.newdataset | safe}}")
 				label: SubsetByPosition.t('tieslabel'),
 				no: "lowestpropties",
 				state: "checked",
-				style: "ml-5",
+				style: "ms-5",
 				extraction: "Boolean"
 				})
 			},				
@@ -385,7 +385,7 @@ BSkyLoadRefresh("{{selected.newdataset | safe}}")
 				label: SubsetByPosition.t('tieslabel'),
 				no: "highestpropties",
 				state: "checked",
-				style: "ml-5",
+				style: "ms-5",
 				extraction: "Boolean"
 				})
 			},			

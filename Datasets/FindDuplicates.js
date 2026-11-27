@@ -111,7 +111,7 @@ BSkyLoadRefresh("{{selected.nodupdataname | safe}}", load.dataframe={{selected.n
                 el: new input(config, {
                     no: 'allduprowsname',
                     label: FindDuplicates.t('allduprowsnamelabel'),
-					style: "ml-5",
+					style: "ms-5",
                     placeholder: "allduprows",
                     type: "character",
                     extraction: "TextAsIs",
@@ -131,7 +131,7 @@ BSkyLoadRefresh("{{selected.nodupdataname | safe}}", load.dataframe={{selected.n
                 el: new input(config, {
                     no: 'alldataname',
                     label: FindDuplicates.t('alldatanamelabel'),
-					style: "ml-5",
+					style: "ms-5",
                     placeholder: "datadupvar",
                     type: "character",
                     extraction: "TextAsIs",
@@ -142,7 +142,7 @@ BSkyLoadRefresh("{{selected.nodupdataname | safe}}", load.dataframe={{selected.n
                 el: new input(config, {
                     no: 'dupvarname',
                     label: FindDuplicates.t('dupvarnamelabel'),
-					style: "ml-5",
+					style: "ms-5",
                     placeholder: "duplicate",
                     type: "character",
                     extraction: "TextAsIs",
@@ -162,7 +162,7 @@ BSkyLoadRefresh("{{selected.nodupdataname | safe}}", load.dataframe={{selected.n
                 el: new input(config, {
                     no: 'nodupdataname',
                     label: FindDuplicates.t('nodupdatanamelabel'),
-					style: "ml-5",
+					style: "ms-5",
                     placeholder: "nodupdata",
                     type: "character",
                     extraction: "TextAsIs",
