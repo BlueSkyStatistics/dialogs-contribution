@@ -286,7 +286,7 @@ BSkyFormat(tab1.final, decimalDigitsRounding=-1, singleTableOutputHeader="{{sele
 				el: new inputSpinner(config, {
 				no: 'contdigits',
 				label: TableAdvanced.t('contdigitslabel'),
-				style: "ml-3",
+				style: "ms-3",
 				min: 0,
 				max: 1000,
 				step: 1,
@@ -298,7 +298,7 @@ BSkyFormat(tab1.final, decimalDigitsRounding=-1, singleTableOutputHeader="{{sele
 				el: new inputSpinner(config, {
 				no: 'pctdigits',
 				label: TableAdvanced.t('pctdigitslabel'),
-				style: "ml-3",
+				style: "ms-3",
 				min: 0,
 				max: 1000,
 				step: 1,
@@ -310,7 +310,7 @@ BSkyFormat(tab1.final, decimalDigitsRounding=-1, singleTableOutputHeader="{{sele
 				el: new inputSpinner(config, {
 				no: 'pvaluedigits',
 				label: TableAdvanced.t('pvaluedigitslabel'),
-				style: "ml-3",
+				style: "ms-3",
 				min: 1,
 				max: 1000,
 				step: 1,
@@ -328,7 +328,7 @@ BSkyFormat(tab1.final, decimalDigitsRounding=-1, singleTableOutputHeader="{{sele
 			numericsimplifychkbox: {
 				el: new checkbox(config, {
 				label: TableAdvanced.t('numericsimplifylabel'),
-				style: "ml-3",
+				style: "ms-3",
 				no: "numericsimplifychkbox",
 				extraction: "Boolean"
 				})
@@ -352,7 +352,7 @@ BSkyFormat(tab1.final, decimalDigitsRounding=-1, singleTableOutputHeader="{{sele
 				label: TableAdvanced.t('labelsimplifylabel'),
 				no: "labelsimplifychkbox",
 				newline: true,
-				style: "ml-3",
+				style: "ms-3",
 				extraction: "Boolean"
 				})
 			},			
@@ -1248,6 +1248,17 @@ BSkyFormat(tab1.final, decimalDigitsRounding=-1, singleTableOutputHeader="{{sele
 		}	
 		
 		let alltestsstring=alltestsarray.join(' + ')
+
+		// tableby() needs at least one variable on the right of ~ ; with none, the R code
+		// becomes "tableby(group ~ , ...)", which is a parse error. Returning [] makes
+		// baseModal.onSubmit skip running and leave the dialog open.
+		if (alltestsstring === "") {
+			ipcRenderer.invoke('errormessage', {
+				title: TableAdvanced.t('title'),
+				message: TableAdvanced.t('errNoTestVars')
+			})
+			return []
+		}
 
 		//creating correct strings for statistic lists for R 
 		let numarray=[code_vars.selected.numnchkbox, code_vars.selected.numnmisschkbox, code_vars.selected.numnmiss2chkbox, code_vars.selected.nummeanchkbox, 

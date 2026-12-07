@@ -125,7 +125,7 @@ BSkyLoadRefreshDataframe("{{dataset.name}}")
                     no: 'newvarname',
                     label: FactorLevelManualReorder.t('newvarnamelabel'),
 					ml: 3,
-                    required: false,
+                    required: true,
 					allow_spaces: false,
                     type: "character",
                     extraction: "TextAsIs",

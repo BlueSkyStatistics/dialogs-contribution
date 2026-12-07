@@ -28,6 +28,21 @@ class SampleSizeTwoProp extends baseModal {
             RCode: `
 library(epiR)
 
+## ---- input check: leave exactly one quantity blank; the rest runs only when the check passes ----
+ss_given <- list({{selected.nfinal | safe}}{{selected.powerfinal | safe}}{{selected.propgrp1final | safe}}{{selected.propgrp2final | safe}}NULL)
+ss_solve <- NULL
+ss_solve <- BSkySampleSizeCheck(
+    unknowns = list("Sample Size" = ss_given[["n"]],
+                    "Power" = ss_given[["power"]],
+                    "Group 1 Proportion" = ss_given[["irexp1"]]),
+    ranges   = list("Group 2 Proportion" = list(value = ss_given[["irexp0"]], lo = 0, hi = 1),
+                    "Group 1 vs Group 2 Sample Size Ratio" = list(value = {{selected.ratio | safe}}, lo = 0, hi = Inf),
+                    "Significance Level" = list(value = {{selected.siglevel | safe}}, lo = 0, hi = 1)))
+if (!is.null(ss_solve) && (!is.na(ss_given[["irexp1"]]) && (ss_given[["irexp1"]] <= 0 || ss_given[["irexp1"]] >= 1))) { ss_solve <- NULL; stop("Group 1 Proportion must be between 0 and 1.", call. = FALSE) }
+if (!is.null(ss_solve) && (ss_solve == "Sample Size" && ss_given[["irexp1"]] == ss_given[["irexp0"]])) { ss_solve <- NULL; stop("Group 1 and Group 2 Proportions must differ to compute a sample size.", call. = FALSE) }
+
+if (!is.null(ss_solve)) {
+
 result <- epi.sscohortc({{selected.propgrp1final}}{{selected.propgrp2final}}{{selected.powerfinal}}r={{selected.ratio | safe}}, {{selected.nfinal}}sided.test={{selected.altgrp | safe}}, conf.level=1-{{selected.siglevel | safe}})
 power_table <- unlist(result)
 names(power_table)[c(2,3)] <- c("n.group1", "n.group2")
@@ -47,6 +62,7 @@ names(power_table)[c(5,6)] <- c("irr.group1.low", "irr.group1.high")
 
 BSkyFormat(inputparms, singleTableOutputHeader="Input Parameters")
 BSkyFormat(power_table, singleTableOutputHeader="Power Results{{if (options.selected.propgrp1=='')}}, with detectable IRRs, ORs, and group 1 proportions in both directions{{/if}}")
+} # end of input check
 `
         };
         var objects = {

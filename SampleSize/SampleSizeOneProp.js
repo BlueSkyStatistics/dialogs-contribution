@@ -26,6 +26,17 @@ class SampleSizeOneProp extends baseModal {
 			splitProcessing: false,
             modalType: "one",
             RCode: `
+## ---- input check: leave exactly one quantity blank; the rest runs only when the check passes ----
+ss_solve <- NULL
+ss_solve <- BSkySampleSizeCheck(
+    unknowns = list("Sample Size" = {{if (options.selected.n=="")}}NA{{/if}}{{selected.n | safe}},
+                    "Power" = {{if (options.selected.power=="")}}NA{{/if}}{{selected.power | safe}}),
+    ranges   = list("Alternative Proportion" = list(value = {{selected.prop | safe}}, lo = 0, hi = 1),
+                    "Null Proportion" = list(value = {{selected.prop0 | safe}}, lo = 0, hi = 1),
+                    "Significance Level" = list(value = {{selected.siglevel | safe}}, lo = 0, hi = 1)))
+if (!is.null(ss_solve) && ({{selected.prop | safe}} == {{selected.prop0 | safe}})) { ss_solve <- NULL; stop("Alternative Proportion and Null Proportion must differ.", call. = FALSE) }
+
+if (!is.null(ss_solve)) {
 {{if ((options.selected.n=="") & (options.selected.altgrp=="two.sided"))}}
 # computing sample size, two-sided
 p <- {{selected.prop | safe}}\n
@@ -79,6 +90,7 @@ power_table <- data.frame(n=n, p=p, p0=p0, sig.level=alpha, power=power_result, 
 
 BSkyFormat(power_table, singleTableOutputHeader="Sample Size Results")
 {{/if}}
+} # end of input check
 `
         };
         var objects = {

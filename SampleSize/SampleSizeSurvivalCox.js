@@ -28,6 +28,20 @@ class SampleSizeSurvivalCox extends baseModal {
             RCode: `
 library(powerSurvEpi)
 
+## ---- input check: leave exactly one quantity blank; the rest runs only when the check passes ----
+ss_solve <- NULL
+ss_solve <- BSkySampleSizeCheck(
+    unknowns = list("Sample Size" = {{if (options.selected.n=="")}}NA{{/if}}{{selected.n | safe}},
+                    "Power" = {{if (options.selected.power=="")}}NA{{/if}}{{selected.power | safe}}),
+    ranges   = list("Standard Deviation of Covariate" = list(value = {{selected.sd | safe}}, lo = 0, hi = Inf),
+                    "Hazard Ratio of Covariate" = list(value = {{selected.hr | safe}}, lo = 0, hi = Inf),
+                    "Significance Level" = list(value = {{selected.siglevel | safe}}, lo = 0, hi = 1)))
+if (!is.null(ss_solve) && (any(is.na({{selected.propevent | safe}})) || any({{selected.propevent | safe}} <= 0) || any({{selected.propevent | safe}} > 1))) { ss_solve <- NULL; stop("Proportion with the Event must be greater than 0 and at most 1.", call. = FALSE) }
+if (!is.null(ss_solve) && (any(is.na({{selected.rsquared | safe}})) || any({{selected.rsquared | safe}} < 0) || any({{selected.rsquared | safe}} >= 1))) { ss_solve <- NULL; stop("R-squared must be at least 0 and less than 1 (enter 0 for an unadjusted test).", call. = FALSE) }
+if (!is.null(ss_solve) && (ss_solve == "Sample Size" && {{selected.hr | safe}} == 1)) { ss_solve <- NULL; stop("Hazard Ratio must not be 1 to compute a sample size.", call. = FALSE) }
+
+if (!is.null(ss_solve)) {
+
 {{if (options.selected.power!="")}}
 # computing sample size
 alpha_touse <- {{selected.siglevel}}*(2/{{selected.altgrp | safe}})
@@ -42,6 +56,7 @@ power_table <- data.frame(n.total={{selected.n | safe}}, sd={{selected.sd | safe
 {{/if}}
 
 BSkyFormat(power_table, singleTableOutputHeader="Power Results")
+} # end of input check
 `
         };
         var objects = {

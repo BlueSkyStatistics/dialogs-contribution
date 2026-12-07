@@ -28,8 +28,21 @@ class SampleSizeCorrelation extends baseModal {
             RCode: `
 library(pwr)
 
+## ---- input check: leave exactly one quantity blank; the rest runs only when the check passes ----
+ss_given <- list({{selected.n | safe}} {{selected.corr | safe}} {{selected.power | safe}} NULL)
+ss_solve <- NULL
+ss_solve <- BSkySampleSizeCheck(
+    unknowns = list("Sample Size" = ss_given[["n"]],
+                    "Correlation" = ss_given[["r"]],
+                    "Power" = ss_given[["power"]]),
+    ranges   = list("Significance Level" = list(value = {{selected.siglevel | safe}}, lo = 0, hi = 1)))
+if (!is.null(ss_solve) && (!is.null(ss_given[["r"]]) && abs(ss_given[["r"]]) >= 1)) { ss_solve <- NULL; stop("Correlation must be between -1 and 1.", call. = FALSE) }
+
+if (!is.null(ss_solve)) {
+
 power_result <- pwr.r.test({{selected.n | safe}} {{selected.corr | safe}} {{selected.power | safe}} sig.level = {{selected.siglevel | safe}}, alternative = "{{selected.altgrp | safe}}")
 BSkyFormat(unlist(power_result), singleTableOutputHeader="Power Results")
+} # end of input check
 `
         };
         var objects = {

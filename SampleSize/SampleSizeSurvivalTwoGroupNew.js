@@ -71,6 +71,20 @@ rsquared_vals <- {{selected.rsquaredvec | safe}}
 
 siglevel_vals <- {{selected.siglevelvec | safe}}
 
+## ---- input check: leave exactly one quantity blank; the rest runs only when the check passes ----
+ss_solve <- NULL
+ss_solve <- BSkySampleSizeCheck(
+    unknowns = list("Sample Size" = n_vals,
+                    "Power" = power_vals),
+    ranges   = list("Proportion of Sample in Group 1" = list(value = propgrp1_vals, lo = 0, hi = 1),
+                    "Hazard Ratio" = list(value = hr_vals, lo = 0, hi = Inf),
+                    "Significance Level" = list(value = siglevel_vals, lo = 0, hi = 1)))
+if (!is.null(ss_solve) && (any(is.na(propevent_vals)) || any(propevent_vals <= 0) || any(propevent_vals > 1))) { ss_solve <- NULL; stop("Proportion with the Event must be greater than 0 and at most 1.", call. = FALSE) }
+if (!is.null(ss_solve) && (any(is.na(rsquared_vals)) || any(rsquared_vals < 0) || any(rsquared_vals >= 1))) { ss_solve <- NULL; stop("R-squared must be at least 0 and less than 1 (enter 0 for an unadjusted test).", call. = FALSE) }
+if (!is.null(ss_solve) && (ss_solve == "Sample Size" && any(hr_vals == 1))) { ss_solve <- NULL; stop("Hazard Ratio must not be 1 to compute a sample size.", call. = FALSE) }
+
+if (!is.null(ss_solve)) {
+
 ## ---- every combination of supplied values (SAS-style "what-if" grid) -----
 paramGrid <- expand.grid(
     n        = n_vals,
@@ -357,6 +371,7 @@ if (is.null(results) || nrow(results) == 0) {
         }
     }
 }
+} # end of input check
 `
         };
         var objects = {

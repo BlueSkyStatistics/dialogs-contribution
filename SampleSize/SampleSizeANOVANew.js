@@ -75,6 +75,18 @@ sd_vals       <- {{selected.sdvec | safe}}
 
 siglevel_vals <- {{selected.siglevelvec | safe}}
 
+## ---- input check: leave exactly one quantity blank; the rest runs only when the check passes ----
+ss_solve <- NULL
+ss_solve <- BSkySampleSizeCheck(
+    unknowns = list("Sample Size per Group" = n_vals,
+                    "Power" = power_vals),
+    ranges   = list("Standard Deviation" = list(value = sd_vals, lo = 0, hi = Inf),
+                    "Significance Level" = list(value = siglevel_vals, lo = 0, hi = 1)))
+if (!is.null(ss_solve) && (length(c({{selected.grpmeans | safe}})) != numgrps)) { ss_solve <- NULL; stop("Number of Groups must match the number of Group Means entered.", call. = FALSE) }
+if (!is.null(ss_solve) && (isTRUE(grpmeans_var == 0))) { ss_solve <- NULL; stop("Group Means must not all be equal.", call. = FALSE) }
+
+if (!is.null(ss_solve)) {
+
 ## ---- every combination of supplied values (SAS-style "what-if" grid) -----
 paramGrid <- expand.grid(
     n        = n_vals,
@@ -342,6 +354,7 @@ if (is.null(results) || nrow(results) == 0) {
         }
     }
 }
+} # end of input check
 `
         };
         var objects = {

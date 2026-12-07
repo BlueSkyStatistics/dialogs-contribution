@@ -126,7 +126,7 @@ print.summary.comparedf.bsky(temp.out.summary)
 				el: new radioButton(config, {
 				label: CompareDatasets.t('numabsolutelabel'),
 				no: "TestRadioGroup",
-				style: "ml-3",
+				style: "ms-3",
 				increment: "numabsolute",
 				value: "'absolute'",
 				state: "checked",
@@ -137,7 +137,7 @@ print.summary.comparedf.bsky(temp.out.summary)
 				el: new radioButton(config, {
 				label: CompareDatasets.t('numpercentlabel'),
 				no: "TestRadioGroup",
-				style: "ml-3",
+				style: "ms-3",
 				increment: "numpercent",
 				value: "'percent'",
 				state: "",
@@ -148,7 +148,7 @@ print.summary.comparedf.bsky(temp.out.summary)
 				el: new input(config, {
 				no: 'numtolval',
 				label: CompareDatasets.t('numtolvallabel'),
-				style: "ml-5 mt-1 mb-2",
+				style: "ms-5 mt-1 mb-2",
 				extraction: "TextAsIs",
 				type: "numeric",
 				allow_spaces: true,
@@ -160,7 +160,7 @@ print.summary.comparedf.bsky(temp.out.summary)
 				el: new checkbox(config, {
 				label: CompareDatasets.t('intasnumlabel'),
 				no: "intasnum",
-				style: "ml-5",
+				style: "ms-5",
 				extraction: "Boolean"
 				})
 			},
@@ -175,7 +175,7 @@ print.summary.comparedf.bsky(temp.out.summary)
 				el: new radioButton(config, {
 				label: CompareDatasets.t('factnonelabel'),
 				no: "FactorGroup",
-				style: "ml-3",
+				style: "ms-3",
 				increment: "factnone",
 				value: "'none'",
 				state: "checked",
@@ -186,7 +186,7 @@ print.summary.comparedf.bsky(temp.out.summary)
 				el: new radioButton(config, {
 				label: CompareDatasets.t('factlevelslabel'),
 				no: "FactorGroup",
-				style: "ml-3",
+				style: "ms-3",
 				increment: "factlevels",
 				value: "'levels'",
 				state: "",
@@ -197,7 +197,7 @@ print.summary.comparedf.bsky(temp.out.summary)
 				el: new radioButton(config, {
 				label: CompareDatasets.t('factlabelslabel'),
 				no: "FactorGroup",
-				style: "ml-3",
+				style: "ms-3",
 				increment: "factlabels",
 				value: "'labels'",
 				state: "",
@@ -208,7 +208,7 @@ print.summary.comparedf.bsky(temp.out.summary)
 				el: new checkbox(config, {
 				label: CompareDatasets.t('factascharlabel'),
 				no: "factaschar",
-				style: "ml-5 mt-2",
+				style: "ms-5 mt-2",
 				extraction: "Boolean"
 				})
 			},			
@@ -223,7 +223,7 @@ print.summary.comparedf.bsky(temp.out.summary)
 				el: new radioButton(config, {
 				label: CompareDatasets.t('charnonelabel'),
 				no: "CharacterGroup",
-				style: "ml-3",
+				style: "ms-3",
 				increment: "charnone",
 				value: "'none'",
 				state: "checked",
@@ -234,7 +234,7 @@ print.summary.comparedf.bsky(temp.out.summary)
 				el: new radioButton(config, {
 				label: CompareDatasets.t('charcaselabel'),
 				no: "CharacterGroup",
-				style: "ml-3",
+				style: "ms-3",
 				increment: "charcase",
 				value: "'case'",
 				state: "",
@@ -245,7 +245,7 @@ print.summary.comparedf.bsky(temp.out.summary)
 				el: new radioButton(config, {
 				label: CompareDatasets.t('chartrimlabel'),
 				no: "CharacterGroup",
-				style: "ml-3",
+				style: "ms-3",
 				increment: "chartrim",
 				value: "'trim'",
 				state: "",
@@ -256,7 +256,7 @@ print.summary.comparedf.bsky(temp.out.summary)
 				el: new radioButton(config, {
 				label: CompareDatasets.t('charbothlabel'),
 				no: "CharacterGroup",
-				style: "ml-3",
+				style: "ms-3",
 				increment: "charboth",
 				value: "'both'",
 				state: "",
@@ -274,7 +274,7 @@ print.summary.comparedf.bsky(temp.out.summary)
 				el: new radioButton(config, {
 				label: CompareDatasets.t('varnamenonelabel'),
 				no: "VarNameGroup",
-				style: "ml-3",
+				style: "ms-3",
 				increment: "varnamenone",
 				value: "''",
 				state: "checked",
@@ -285,7 +285,7 @@ print.summary.comparedf.bsky(temp.out.summary)
 				el: new radioButton(config, {
 				label: CompareDatasets.t('varnamedotslabel'),
 				no: "VarNameGroup",
-				style: "ml-3",
+				style: "ms-3",
 				increment: "varnamedots",
 				value: "'._ '",
 				state: "",
@@ -296,7 +296,7 @@ print.summary.comparedf.bsky(temp.out.summary)
 				el: new radioButton(config, {
 				label: CompareDatasets.t('varnamecaselabel'),
 				no: "VarNameGroup",
-				style: "ml-3",
+				style: "ms-3",
 				increment: "varnamecase",
 				value: "'case'",
 				state: "",
@@ -307,7 +307,7 @@ print.summary.comparedf.bsky(temp.out.summary)
 				el: new radioButton(config, {
 				label: CompareDatasets.t('varnamebothlabel'),
 				no: "VarNameGroup",
-				style: "ml-3",
+				style: "ms-3",
 				increment: "varnameboth",
 				value: 'c("._ ","case")',
 				state: "",
@@ -342,7 +342,7 @@ print.summary.comparedf.bsky(temp.out.summary)
 				el: new input(config, {
 				no: 'byx',
 				label: CompareDatasets.t('byxlabel'),
-				style: "ml-3",
+				style: "ms-3",
 				extraction: "TextAsIs",
 				allow_spaces: true,
 				type: "character",
@@ -353,7 +353,7 @@ print.summary.comparedf.bsky(temp.out.summary)
 				el: new input(config, {
 				no: 'byy',
 				label: CompareDatasets.t('byylabel'),
-				style: "ml-3",
+				style: "ms-3",
 				extraction: "TextAsIs",
 				allow_spaces: true,
 				type: "character",

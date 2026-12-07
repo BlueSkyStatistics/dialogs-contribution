@@ -193,7 +193,7 @@ attr(.GlobalEnv\${{selected.modelname | safe}},"depVarSample") = sample({{datase
                     extraction: "NoPrefix|UseComma",
                     options: ["Wald", "LR"],
                     default: "Wald",
-                    style:"ml-3"
+                    style:"ms-3"
                 })
             },             
 

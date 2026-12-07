@@ -174,7 +174,7 @@ suppressWarnings(rm(LL, LL_p, wald_z, wald_p, model_conc, modsum, parm_est, or_e
 					max: 500,
 					step: 1,
 					value: 25,
-					style: "ml-2",
+					style: "ms-2",
 					extraction: "NoPrefix|UseComma"
 				})
 			},			
@@ -183,7 +183,7 @@ suppressWarnings(rm(LL, LL_p, wald_z, wald_p, model_conc, modsum, parm_est, or_e
                     no: 'maxstep',
                     label: LogisticFirth.t('maxsteplabel'),
                     placeholder: "5",
-                    style: "ml-4",
+                    style: "ms-4",
                     extraction: "TextAsIs",
                     value: "5",
                     allow_spaces: true,

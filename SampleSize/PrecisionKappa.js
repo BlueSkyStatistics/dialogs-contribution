@@ -28,11 +28,25 @@ class PrecisionKappa extends baseModal {
             RCode: `
 library(presize)
 
+## ---- input check: leave exactly one quantity blank; the rest runs only when the check passes ----
+ss_given <- list({{selected.n | safe}} {{selected.width | safe}} NULL)
+ss_solve <- NULL
+ss_solve <- BSkySampleSizeCheck(
+    unknowns = list("Sample Size" = ss_given[["n"]],
+                    "Confidence Interval Width" = ss_given[["conf.width"]]),
+    ranges   = list("Confidence Level" = list(value = {{selected.conflevel | safe}}, lo = 0, hi = 1),
+                    "Kappa" = list(value = {{selected.kappa | safe}}, lo = 0, hi = 1)))
+if (!is.null(ss_solve) && (!is.null(ss_given[["conf.width"]]) && any(ss_given[["conf.width"]] <= 0))) { ss_solve <- NULL; stop("Confidence Interval Width must be greater than 0.", call. = FALSE) }
+if (!is.null(ss_solve) && (length(c({{selected.props | safe}})) != {{selected.categories | safe}} || abs(sum(c({{selected.props | safe}})) - 1) > 1e-6)) { ss_solve <- NULL; stop("Proportions in Each Category must match the Number of Categories and sum to 1.", call. = FALSE) }
+
+if (!is.null(ss_solve)) {
+
 precision_result <- prec_kappa(kappa={{selected.kappa | safe}}, {{selected.n | safe}}  {{selected.width | safe}} conf.level={{selected.conflevel | safe}}, raters={{selected.raters | safe}}, n_category={{selected.categories | safe}}, props=c({{selected.props | safe}})) 
 spec_values <- data.frame(raters={{selected.raters | safe}}, n_categories={{selected.categories}}, proportions="{{selected.props | safe}}")
 
 BSkyFormat(spec_values, singleTableOutputHeader="Specified number of raters, number of categories, and proportions in each category")
 BSkyFormat(unlist(precision_result), singleTableOutputHeader="Precision Results")
+} # end of input check
 `
         };
         var objects = {
@@ -122,7 +136,7 @@ BSkyFormat(unlist(precision_result), singleTableOutputHeader="Precision Results"
 				el: new input(config, {
 					no: 'props',
 					label: PrecisionKappa.t('props'),
-					style: "ml-5",
+					style: "ms-5",
 					placeholder: "",
 					extraction: "TextAsIs",
 					type: "character",
